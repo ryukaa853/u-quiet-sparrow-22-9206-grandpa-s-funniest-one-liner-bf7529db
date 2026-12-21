@@ -24,8 +24,10 @@ def validate_entry(text: str) -> None:
     """Fail loudly here rather than silently scoring 0 at the gate."""
     if not 1 <= len(text) <= 200:
         raise ValueError(f"entry must be 1-200 chars, got {len(text)}")
-    if "\n" in text or text != text.strip() or not text.strip():
-        raise ValueError("entry must be exactly one line, no edge whitespace")
+    if "\n" in text or "\t" in text or text != text.strip() or not text.strip():
+        raise ValueError("entry must be exactly one line, no tabs or edge whitespace")
+    if "  " in text:
+        raise ValueError("entry must not contain double spaces")
 
 
 validate_entry(ENTRY)
